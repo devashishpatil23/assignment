@@ -1,0 +1,23 @@
+<div class="modal" [ngClass]="showModal ? 'd-block' : 'd-none'" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content text-light px-2">
+      <div class="modal-header">
+        <h5 class="modal-title">Project History</h5>
+        <button
+          type="button"
+          class="btn-close text-white"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          (click)="closeModel()"
+        ></button>
+      </div>
+      <div class="modal-body">
+        @if(historyList.length){
+        <app-history-list [historyList]="historyList"></app-history-list>
+        }@else{
+        <p>No history available.</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+@for (list of historyList; track $index) {
+<div class="row align-items-center text-light mb-2 history-list py-2">
+  <div class="col-12 col-md-8">
+    <div>
+      <small class="text-light mb-2">
+        <strong>Notes:</strong> {{ list.notes }}
+      </small>
+      <div class="mb-2 text-secondary">
+        <small>{{ list.timestamp }}</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-4 text-end">
+    <small
+      class="me-3 fw-semibold border px-2 py-1 rounded"
+      [ngClass]="{
+        'border-success text-success': list.event === 'Created',
+        'border-warning text-warning': list.event === 'Updated',
+        'border-info text-info': list.event === 'Assigned',
+        'border-primary text-primary': list.event === 'Status Change'
+      }"
+      >{{ list.event }}</small
+    >
+  </div>
+</div>
+}
